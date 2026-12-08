@@ -16,3 +16,84 @@ Execution
 Whole shares; no fees, slippage, taxes, or market impact.
 Benchmark
 S&P 500 (^GSPC) price index; dividends excluded.
+-----------------------------
+Act as a quantitative developer. Build and run a reproducible Python backtest of the S&P 500 momentum strategy below using the latest available Yahoo Finance data.
+
+Do not invent results. Implement the rules, run the backtest, and report actual output and any data or runtime limitations.
+
+## Objective
+Backtest the strategy over approximately the latest 30 years, starting 1996-11-25 and ending on the latest date with complete market data available when the script runs. Also test the specified holdings/exit-rank grid and report the 6-holdings / exit-rank-9 configuration separately.
+
+## Data
+- Download daily, auto-adjusted prices from Yahoo Finance for the S&P 500 constituents and the S&P 500 index benchmark (`^GSPC`).
+- Use a current S&P 500 constituent list, documenting that applying today’s constituents historically introduces survivorship bias.
+- Use only data dated on or before the latest completed trading day available at run time.
+- Save the raw/cache data and record each symbol’s download status and coverage dates.
+- Retry failed downloads and report symbols omitted for insufficient/missing history. Do not silently substitute data or make up prices.
+
+## Strategy rules
+- Start with $14,546.406958 USD.
+- Rebalance on the first S&P 500 trading day of each calendar month.
+- Momentum score:
+  `0.15 * 1-month return + 0.40 * 3-month return + 0.30 * 6-month return + 0.15 * 12-month return`
+  Calculate returns using 21, 63, 126, and 252 trading-day positional lookbacks. Rank eligible stocks by score, highest first.
+- Require sufficient price history for the indicators.
+- Entry filters for new positions:
+  1. Price is within 20% of its trailing 52-week high.
+  2. Wilder RSI(14) is between 50 and 70, inclusive.
+  3. Price is above its 200-day simple moving average.
+- Hold an equal-weight target of six stocks. Buy whole shares only; leave rounding residue in cash. Existing positions are not periodically resized.
+- Exit a holding at the monthly rebalance if its full-universe momentum rank exceeds the tested exit threshold. Also apply a 15% hard stop and a 20% trailing stop, checked monthly.
+- Uninvested cash earns 5% annually.
+- Apply decisions and fills using the rebalance-date closing prices. Clearly document execution timing and any limitations this creates.
+- Benchmark against the S&P 500 `^GSPC` price index. State that index dividends are excluded.
+- Do not include fees, slippage, taxes, or market impact unless explicitly modeled and reported.
+
+## Parameter grid
+Evaluate all 875 combinations:
+- Number of holdings: every integer from 6 through 30.
+- Exit-rank threshold: every integer from 6 through 40.
+- Rank results by CAGR, with final portfolio value as the tie-breaker.
+- Report the overall top 10 and the best configuration for each holdings count.
+- Separately produce detailed results for 6 holdings / exit rank 9, even if it is not the top configuration after refreshing data.
+
+## Metrics
+For each configuration calculate and report:
+- Final portfolio value and total return
+- CAGR
+- S&P 500 benchmark CAGR and annualized alpha
+- Monthly and daily maximum drawdown
+- Annualized volatility
+- Sharpe ratio using a 6% annual risk-free rate
+- Number of closed trades and trade win rate
+- Rebalance count
+
+For the detailed 6/9 result, also include annual strategy and benchmark returns, monthly portfolio values/returns, holdings, entries and exits, and individual closed trades with dates, prices, quantities, P&L, holding period, and exit reason. Include open positions at the end of the test if any.
+
+## Deliverables
+Save all deliverables under:
+`C:\Users\joydi\Desktop\Joydip\Data\stratagy\AI_trading\option_momentum_ftf\SP500_Momentum_Output`
+
+Create:
+1. `SP500_Momentum_30Y_Test_1_Results.xlsx`
+   - Summary
+   - Full 875-combination grid
+   - Top 10
+   - Best by holdings count
+   - Monthly portfolio history for the 6/9 strategy
+   - Annual returns
+   - Closed trades and open positions
+   - Methodology/data caveats
+2. `SP500_Momentum_30Y_Test_1_Report.html`
+   - A polished, self-contained, offline-capable report with a dark theme.
+   - Show key performance metrics, strategy and benchmark performance charts, drawdown chart, annual returns, trade details, strategy rules, data coverage, and caveats.
+   - Bundle chart libraries inline; do not rely on external CDNs.
+3. Save the runnable Python script and any data/cache or status files needed to reproduce the backtest.
+
+## Quality requirements
+- Use clear functions, types where appropriate, logging/progress output, and explicit error reporting.
+- Make the end date dynamic based on actual available Yahoo data; display the exact dates used in the report.
+- Validate that all 875 grid combinations were evaluated and that report metrics match the saved workbook.
+- Ensure the report clearly labels results as historical backtests, not forecasts or investment advice.
+- Explicitly discuss in-sample parameter selection, survivorship bias, benchmark dividends, and omitted trading costs.
+- At completion, provide the actual output file paths, exact data period, loaded/omitted symbol counts, and the refreshed 6/9 results.
