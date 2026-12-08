@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICICI Breeze Data Fetcher — Master Prompt</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0D1B2A;
+    color: #D0D8E4;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 32px 24px;
+  }
+  .page { max-width: 960px; margin: 0 auto; }
+  .header {
+    border-top: 4px solid #F5A623;
+    padding-top: 20px;
+    margin-bottom: 32px;
+  }
+  .header h1 { font-size: 26px; color: #F5A623; font-weight: 700; letter-spacing: 0.5px; }
+  .header p  { color: #8A9BB0; margin-top: 6px; font-size: 14px; }
+  .copy-wrap { margin-bottom: 28px; }
+  .copy-btn  {
+    background: #F5A623; color: #0D1B2A; border: none;
+    padding: 10px 22px; font-size: 14px; font-weight: 700;
+    border-radius: 5px; cursor: pointer; letter-spacing: 0.3px;
+  }
+  .copy-btn:hover { background: #e09410; }
+  .copy-note { color: #8A9BB0; font-size: 12px; margin-top: 8px; }
+  h2 {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #F5A623;
+    margin: 28px 0 10px; padding-bottom: 4px;
+    border-bottom: 1px solid #1E3148;
+  }
+  .prompt-box {
+    background: #0A1520; border: 1px solid #1E3A5F; border-radius: 6px;
+    padding: 24px 28px; white-space: pre-wrap;
+    font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    font-size: 13px; line-height: 1.65; color: #C8D8E8; overflow-x: auto;
+  }
+  .prompt-box .h-amber  { color: #F5A623; font-weight: 700; }
+  .prompt-box .h-green  { color: #4ADE80; }
+  .prompt-box .h-red    { color: #F87171; }
+  .prompt-box .h-blue   { color: #60A5FA; }
+  #raw-text { position: absolute; left: -9999px; top: 0; }
+  .footer {
+    margin-top: 40px; padding-top: 16px;
+    border-top: 1px solid #1E3148;
+    color: #4A6080; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>ICICI Breeze NIFTY Data Fetcher — Master Prompt</h1>
+    <p>Paste this entire prompt into any new Claude conversation to write ICICI_DATA_FETCHER.py to C:\E_L_M</p>
+  </div>
+
+  <div class="copy-wrap">
+    <button class="copy-btn" onclick="copyPrompt()">&#x2398; Copy Full Prompt</button>
+    <p class="copy-note">Copies the complete plain-text prompt to your clipboard — ready to paste into Claude.</p>
+  </div>
+
+  <h2>Full Prompt Text</h2>
+
+  <div class="prompt-box" id="prompt-display">
+<span class="h-amber">═══════════════════════════════════════════════════════════════════════════════
+MASTER PROMPT — ICICI Breeze NIFTY Options Data Fetcher
+Paste this entire prompt into a new Claude conversation to write the script.
+═══════════════════════════════════════════════════════════════════════════════</span>
+
+Write the following Python script EXACTLY as specified — do not change any logic,
+structure, or defaults. Copy the source code below verbatim to the output file.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT FILE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+  File name    : ICICI_DATA_FETCHER.py
+  Save location: C:\E_L_M\ICICI_DATA_FETCHER.py
+  Create the folder if it does not exist.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SKIP LOGIC (check before writing)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+  If C:\E_L_M\ICICI_DATA_FETCHER.py already exists → skip writing.
+  If it does NOT exist → write the full source code below to that location.
+  In BOTH cases, always display the CONFIG UPDATE TABLE at the end.
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CLAUDE RESPONSE FORMAT (print this in your chat response)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+<span class="h-green">SCENARIO A — File does not exist (writing now):</span>
+
+  ICICI Breeze Data Fetcher
+  ────────────────────────────────
+  [1] Skip check    → C:\E_L_M\ICICI_DATA_FETCHER.py not found — writing now
+  [2] Writing file  → C:\E_L_M\ICICI_DATA_FETCHER.py ✓
+
+  ⚠️  UPDATE THESE CONFIG PARAMETERS BEFORE RUNNING:
+  ┌─────────────────────────┬────────────────────────────────────────────┬──────────────────────────────────┐
+  │ Parameter               │ What it is                                 │ Current Default                  │
+  ├─────────────────────────┼────────────────────────────────────────────┼──────────────────────────────────┤
+  │ BREEZE_API_KEY          │ ICICI Breeze API key                       │ "t11j68972Y503Bp878P8BD9&9860..." │
+  │ BREEZE_API_SECRET       │ ICICI Breeze secret                        │ "7b3Tc3=418B75)2t68b2$3TVi..."   │
+  │ BREEZE_SESSION_TOKEN    │ Daily token (refresh from ICICI website)   │ "56911593"                       │
+  │ EXPIRY_START            │ First expiry date to download              │ "2025-08-01"                     │
+  │ EXPIRY_END              │ Last expiry date to download               │ "2025-08-10"                     │
+  │ STRIKES_EACH_SIDE       │ Strikes each side of ATM (50-pt step)     │ 20  (= ATM ± 1000 pts)           │
+  │ DAYS_BEFORE_EXPIRY      │ Calendar days before expiry to start pull  │ 45                               │
+  │ MAX_THREADS             │ Parallel threads (keep ≤ 3 for Breeze)    │ 3                                │
+  └─────────────────────────┴────────────────────────────────────────────┴──────────────────────────────────┘
+
+  ⚠️  BREEZE_SESSION_TOKEN expires every day — get a fresh one from the
+      ICICI Breeze website each morning before running.
+
+  Edit the parameters above in ICICI_DATA_FETCHER.py, then run:
+    python ICICI_DATA_FETCHER.py
+
+<span class="h-green">SCENARIO B — File already exists (code available, skipping write):</span>
+
+  ICICI Breeze Data Fetcher
+  ────────────────────────────────
+  [1] Skip check    → C:\E_L_M\ICICI_DATA_FETCHER.py already available ✓
+  [2] Writing file  → skipped (code is already present)
+
+  ⚠️  DEFAULT PARAMETERS IN THE FILE — edit before running:
+  ┌─────────────────────────┬────────────────────────────────────────────┬──────────────────────────────────┐
+  │ Parameter               │ What it is                                 │ Current Default                  │
+  ├─────────────────────────┼────────────────────────────────────────────┼──────────────────────────────────┤
+  │ BREEZE_API_KEY          │ ICICI Breeze API key                       │ "t11j68972Y503Bp878P8BD9&9860..." │
+  │ BREEZE_API_SECRET       │ ICICI Breeze secret                        │ "7b3Tc3=418B75)2t68b2$3TVi..."   │
+  │ BREEZE_SESSION_TOKEN    │ Daily token (refresh from ICICI website)   │ "56911593" ← UPDATE DAILY        │
+  │ EXPIRY_START            │ First expiry date to download              │ "2025-08-01"                     │
+  │ EXPIRY_END              │ Last expiry date to download               │ "2025-08-10"                     │
+  │ STRIKES_EACH_SIDE       │ Strikes each side of ATM (50-pt step)     │ 20  (= ATM ± 1000 pts)           │
+  │ DAYS_BEFORE_EXPIRY      │ Calendar days before expiry to start pull  │ 45                               │
+  │ MAX_THREADS             │ Parallel threads (keep ≤ 3 for Breeze)    │ 3                                │
+  └─────────────────────────┴────────────────────────────────────────────┴──────────────────────────────────┘
+
+  ⚠️  BREEZE_SESSION_TOKEN expires every day — get a fresh one from the
+      ICICI Breeze website each morning before running.
+
+  Edit the parameters above in ICICI_DATA_FETCHER.py, then run:
+    python ICICI_DATA_FETCHER.py
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INSTALL REQUIRED LIBRARIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+  pip install breeze-connect pandas
+
+<span class="h-amber">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FULL SOURCE CODE — copy verbatim to C:\E_L_M\ICICI_DATA_FETCHER.py
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+
+<span id="py-display"></span>
+<span class="h-amber">═══════════════════════════════════════════════════════════════════════════════
+END OF PROMPT
+═══════════════════════════════════════════════════════════════════════════════</span>
+  </div>
+
+  <!-- Plain text for clipboard copy -->
+  <textarea id="raw-text"></textarea>
+
+  <div class="footer">
+    ICICI Breeze NIFTY Options Data Fetcher &nbsp;|&nbsp; Generated 2026-09-02
+  </div>
+
+</div>
+
+<script>
+const PY_SOURCE = `"""
+NIFTY Options Historical Data Fetcher — STANDALONE (single file)
+=================================================================
+Downloads 1-min NIFTY options data from ICICI Breeze API.
+Steps: Fetch spot → Fetch options (threaded) → Clean → Forward-fill → Validate → Report
+
+Install:
+    pip install breeze-connect pandas
+
+Usage:
+    1. Fill in your credentials in the CONFIG block below
+    2. Set EXPIRY_START and EXPIRY_END (the expiry date range you want to download)
+    3. Run:  python ICICI_DATA_FETCHER.py
+"""
+
+import os
+import sys
+import json
+import time
+import logging
+import pandas as pd
+from datetime import datetime, timedelta, time as dtime
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+# =============================================================================
+# ██████████  CONFIG — UPDATE THESE  ██████████████████████████████████████████
+# =============================================================================
+
+BREEZE_API_KEY = "t11j68972Y503Bp878P8BD9&9860k30S"
+BREEZE_API_SECRET = "7b3Tc3=418B75)2t68b2$3TViI%35172"
+BREEZE_SESSION_TOKEN = "56911593"   # refresh daily from ICICI website
+
+EXPIRY_START = "2025-08-01"   # first expiry date to download (YYYY-MM-DD)
+EXPIRY_END   = "2025-08-10"   # last  expiry date to download (YYYY-MM-DD)
+
+SYMBOL           = "NIFTY"
+EXCHANGE         = "NFO"
+STEP_VALUE       = 50          # strike step (NIFTY = 50)
+STRIKES_EACH_SIDE = 20         # ATM ± 20 strikes downloaded per expiry
+DAYS_BEFORE_EXPIRY = 45        # how many calendar days before expiry to start
+LOT_SIZE         = 65
+
+MAX_THREADS      = 3           # parallel download threads (keep ≤3 for Breeze)
+API_DELAY        = 0.5         # seconds between API calls
+DAILY_API_LIMIT  = 4900        # Breeze free-tier cap
+
+# Output folder — created automatically beside this script
+DATA_OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "data_fetcher", "output")
+SPOT_FILE       = os.path.join(DATA_OUTPUT_DIR, "NIFTY_spot_1min.csv")
+PROGRESS_FILE   = os.path.join(DATA_OUTPUT_DIR, "pull_progress.json")
+
+NSE_HOLIDAYS = {
+    # 2023
+    "2023-01-26", "2023-03-07", "2023-03-30", "2023-04-04",
+    "2023-04-07", "2023-04-14", "2023-05-01", "2023-06-29",
+    "2023-08-15", "2023-09-19", "2023-10-02", "2023-10-24",
+    "2023-11-14", "2023-11-27", "2023-12-25",
+    # 2024
+    "2024-01-22", "2024-01-26", "2024-03-08", "2024-03-25", "2024-03-29",
+    "2024-04-11", "2024-04-17", "2024-05-01", "2024-05-20", "2024-06-17",
+    "2024-07-17", "2024-08-15", "2024-09-16", "2024-09-17", "2024-09-18",
+    "2024-09-30", "2024-10-02", "2024-11-01", "2024-11-15", "2024-11-20",
+    "2024-12-25",
+    # 2025
+    "2025-02-01", "2025-02-19", "2025-02-26", "2025-03-14",
+    "2025-03-31", "2025-04-01", "2025-04-10", "2025-04-14",
+    "2025-04-18", "2025-05-01", "2025-05-12", "2025-08-15",
+    "2025-08-27", "2025-09-05", "2025-10-02", "2025-10-21",
+    "2025-10-22", "2025-11-05", "2025-11-17", "2025-12-01", "2025-12-25",
+    # 2026
+    "2026-01-15", "2026-01-26", "2026-03-03", "2026-03-26",
+    "2026-03-31", "2026-04-03", "2026-04-14", "2026-05-01",
+    "2026-05-28", "2026-06-26", "2026-09-14", "2026-10-02",
+    "2026-10-20", "2026-11-10", "2026-11-24", "2026-12-25",
+}
+
+# =============================================================================
+# ██████████  END CONFIG  █████████████████████████████████████████████████████
+# =============================================================================
+
+MARKET_OPEN  = dtime(9, 15)
+MARKET_CLOSE = dtime(15, 29)
+EXPECTED_BARS_PER_DAY = 375
+MIN_BARS_THRESHOLD    = 370
+MIN_FILE_SIZE_BYTES   = 200
+SPOT_CHUNK_DAYS       = 7
+DYNAMIC_STRIKE_BUFFER = 500
+
+
+# =============================================================================
+# LOGGING
+# =============================================================================
+def setup_logger():
+    logger = logging.getLogger("nifty_fetcher")
+    logger.setLevel(logging.DEBUG)
+    if logger.handlers:
+        return logger
+    fmt = logging.Formatter("%(asctime)s | %(levelname)-7s | %(message)s",
+                            datefmt="%Y-%m-%d %H:%M:%S")
+    ch = logging.StreamHandler(sys.stdout)
+    ch.setLevel(logging.INFO)
+    ch.setFormatter(fmt)
+    logger.addHandler(ch)
+    log_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fetch_data.log")
+    fh = logging.FileHandler(log_path, mode="a", encoding="utf-8")
+    fh.setLevel(logging.DEBUG)
+    fh.setFormatter(fmt)
+    logger.addHandler(fh)
+    return logger
+
+log = setup_logger()
+
+
+# =============================================================================
+# HELPERS
+# =============================================================================
+def is_trading_day(d):
+    if isinstance(d, str):
+        d = datetime.strptime(d, "%Y-%m-%d").date()
+    if hasattr(d, "date"):
+        d = d.date()
+    return d.weekday() < 5 and d.strftime("%Y-%m-%d") not in NSE_HOLIDAYS
+
+
+def expiry_to_prefix(expiry_str):
+    parts = expiry_str.split("-")
+    return f"{SYMBOL}_{parts[0][2:]}_{parts[1]}_{parts[2]}"
+
+
+def parse_strike_from_filename(fname):
+    if not fname.endswith(".csv") or not fname.startswith(SYMBOL):
+        return None
+    parts = fname.replace(".csv", "").split("_")
+    if len(parts) < 6:
+        return None
+    try:
+        strike = int(parts[4])
+        right = parts[5].lower()
+        if right in ("call", "put"):
+            return (strike, right)
+    except (ValueError, IndexError):
+        pass
+    return None
+
+
+def file_is_valid(fpath):
+    if not os.path.exists(fpath):
+        return False
+    if os.path.getsize(fpath) < MIN_FILE_SIZE_BYTES:
+        return False
+    try:
+        with open(fpath, "r") as f:
+            header = f.readline().lower()
+        return "datetime" in header
+    except Exception:
+        return False
+
+
+# =============================================================================
+# EXPIRY GENERATION
+# =============================================================================
+def get_weekly_expiries(start_str=None, end_str=None):
+    """Weekly expiries: Thursday until Aug 2025, Tuesday from Sep 2025."""
+    start_str = start_str or EXPIRY_START
+    end_str   = end_str   or EXPIRY_END
+    start    = datetime.strptime(start_str, "%Y-%m-%d")
+    end      = datetime.strptime(end_str,   "%Y-%m-%d")
+    cutover  = datetime(2025, 9, 1)
+    expiries = []
+    current  = start
+
+    while current <= end:
+        thu_days = (3 - current.weekday()) % 7
+        thu_exp  = current + timedelta(days=thu_days) if thu_days else current
+        tue_days = (1 - current.weekday()) % 7
+        tue_exp  = current + timedelta(days=tue_days) if tue_days else current
+
+        original = thu_exp if thu_exp < cutover else tue_exp
+        if original > end:
+            break
+
+        exp = original
+        es  = exp.strftime("%Y-%m-%d")
+        if es in NSE_HOLIDAYS:
+            adjusted = exp - timedelta(days=1)
+            while adjusted.weekday() >= 5 or adjusted.strftime("%Y-%m-%d") in NSE_HOLIDAYS:
+                adjusted -= timedelta(days=1)
+            exp = adjusted
+
+        es = exp.strftime("%Y-%m-%d")
+        if exp >= start and es not in expiries:
+            expiries.append(es)
+
+        current = original + timedelta(days=1)
+
+    return sorted(set(expiries))
+
+
+# =============================================================================
+# ATM DETECTION
+# =============================================================================
+def get_nifty_opening(breeze, date_str):
+    try:
+        resp = breeze.get_historical_data(
+            interval="1day",
+            from_date=f"{date_str}T07:00:00.000Z",
+            to_date=f"{date_str}T16:00:00.000Z",
+            stock_code=SYMBOL,
+            exchange_code="NSE",
+            product_type="cash",
+        )
+        if resp and "Success" in resp and resp["Success"]:
+            data = resp["Success"]
+            if isinstance(data, list) and data:
+                return float(data[0].get("open", 0))
+    except Exception as e:
+        log.error(f"Spot fetch error {date_str}: {e}")
+    return None
+
+
+# =============================================================================
+# DYNAMIC STRIKE RANGE
+# =============================================================================
+def get_dynamic_strikes(atm, expiry_str, spot_cache):
+    lo = atm - STRIKES_EACH_SIDE * STEP_VALUE
+    hi = atm + STRIKES_EACH_SIDE * STEP_VALUE
+
+    exp_date   = datetime.strptime(expiry_str, "%Y-%m-%d").date()
+    start_date = exp_date - timedelta(days=DAYS_BEFORE_EXPIRY)
+    prices     = [v for d, v in spot_cache.items() if start_date <= d <= exp_date]
+
+    if prices:
+        needed_lo = int(round(min(prices) / 100) * 100) - DYNAMIC_STRIKE_BUFFER
+        needed_hi = int(round(max(prices) / 100) * 100) + DYNAMIC_STRIKE_BUFFER
+        lo = min(lo, needed_lo)
+        hi = max(hi, needed_hi)
+
+    return list(range(lo, hi + STEP_VALUE, STEP_VALUE))
+
+
+# =============================================================================
+# SINGLE STRIKE FETCHER (threaded)
+# =============================================================================
+def fetch_single_strike(breeze, expiry_str, start_str, strike, right, save_dir):
+    parts = expiry_str.split("-")
+    fname = f"{SYMBOL}_{parts[0][2:]}_{parts[1]}_{parts[2]}_{strike}_{right}.csv"
+    fpath = os.path.join(save_dir, fname)
+
+    if file_is_valid(fpath):
+        return (strike, right, "skipped", 0)
+    if os.path.exists(fpath):
+        os.remove(fpath)
+
+    common = dict(
+        interval="1minute",
+        stock_code=SYMBOL,
+        exchange_code=EXCHANGE,
+        product_type="options",
+        expiry_date=f"{expiry_str}T07:00:00.000Z",
+        right=right,
+        strike_price=str(strike),
+    )
+    try:
+        resp = breeze.get_historical_data(
+            from_date=f"{start_str}T07:00:00.000Z",
+            to_date=f"{expiry_str}T16:00:00.000Z",
+            **common,
+        )
+        if resp and "Success" in resp and resp["Success"]:
+            df = pd.DataFrame(resp["Success"])
+            if len(df) > 0:
+                df.to_csv(fpath, index=False)
+                return (strike, right, "ok", len(df))
+
+        # Retry with last 10 days only
+        narrow = (datetime.strptime(expiry_str, "%Y-%m-%d") - timedelta(days=10)).strftime("%Y-%m-%d")
+        time.sleep(API_DELAY)
+        resp2 = breeze.get_historical_data(
+            from_date=f"{narrow}T07:00:00.000Z",
+            to_date=f"{expiry_str}T16:00:00.000Z",
+            **common,
+        )
+        if resp2 and "Success" in resp2 and resp2["Success"]:
+            df2 = pd.DataFrame(resp2["Success"])
+            if len(df2) > 0:
+                df2.to_csv(fpath, index=False)
+                return (strike, right, "ok_retry", len(df2))
+
+        return (strike, right, "no_data", 0)
+    except Exception as e:
+        return (strike, right, f"error: {e}", 0)
+
+
+# =============================================================================
+# SPOT FETCHER (chunked, resume-safe)
+# =============================================================================
+def fetch_spot_data(breeze):
+    log.info("=" * 70)
+    log.info("Fetching NIFTY spot 1-min data (chunked)...")
+    os.makedirs(DATA_OUTPUT_DIR, exist_ok=True)
+
+    existing_dates = set()
+    all_frames = []
+    if file_is_valid(SPOT_FILE):
+        try:
+            ex = pd.read_csv(SPOT_FILE, usecols=["datetime"], parse_dates=["datetime"])
+            existing_dates = set(ex["datetime"].dt.date.unique())
+            all_frames.append(pd.read_csv(SPOT_FILE))
+            log.info(f"  Existing spot: {len(existing_dates)} days")
+        except Exception:
+            pass
+
+    start   = datetime.strptime(EXPIRY_START, "%Y-%m-%d")
+    end     = datetime.strptime(EXPIRY_END,   "%Y-%m-%d")
+    current = start
+    chunks  = 0
+
+    while current <= end:
+        chunk_end   = min(current + timedelta(days=SPOT_CHUNK_DAYS), end)
+        chunk_dates = set()
+        d = current
+        while d <= chunk_end:
+            if is_trading_day(d):
+                chunk_dates.add(d.date())
+            d += timedelta(days=1)
+
+        if chunk_dates and chunk_dates.issubset(existing_dates):
+            current = chunk_end + timedelta(days=1)
+            continue
+
+        try:
+            time.sleep(API_DELAY)
+            resp = breeze.get_historical_data(
+                interval="1minute",
+                from_date=current.strftime("%Y-%m-%dT07:00:00.000Z"),
+                to_date=chunk_end.strftime("%Y-%m-%dT16:00:00.000Z"),
+                stock_code=SYMBOL,
+                exchange_code="NSE",
+                product_type="cash",
+            )
+            if resp and "Success" in resp and resp["Success"]:
+                df = pd.DataFrame(resp["Success"])
+                if len(df) > 0:
+                    all_frames.append(df)
+                    chunks += 1
+        except Exception as e:
+            log.error(f"  Spot chunk error {current.date()}-{chunk_end.date()}: {e}")
+
+        current = chunk_end + timedelta(days=1)
+
+    if all_frames:
+        combined = pd.concat(all_frames, ignore_index=True)
+        combined["datetime"] = pd.to_datetime(combined["datetime"])
+        combined = combined.drop_duplicates(subset=["datetime"], keep="last")
+        combined = combined.sort_values("datetime").reset_index(drop=True)
+        combined.to_csv(SPOT_FILE, index=False)
+        days = combined["datetime"].dt.date.nunique()
+        log.info(f"  Spot saved: {len(combined)} rows, {days} days (+{chunks} new chunks)")
+    else:
+        log.error("  No spot data!")
+
+
+# =============================================================================
+# CLEAN
+# =============================================================================
+def clean_file(fpath):
+    try:
+        df = pd.read_csv(fpath)
+        if "datetime" not in df.columns or len(df) == 0:
+            return 0
+        before = len(df)
+        df["datetime"] = pd.to_datetime(df["datetime"])
+        df = df.drop_duplicates(subset=["datetime"], keep="first")
+        df = df[df["datetime"].dt.weekday < 5]
+        df = df[(df["datetime"].dt.time >= MARKET_OPEN) & (df["datetime"].dt.time <= MARKET_CLOSE)]
+        removed = before - len(df)
+        if removed > 0:
+            df.to_csv(fpath, index=False)
+        return removed
+    except Exception:
+        return 0
+
+
+# =============================================================================
+# FORWARD-FILL
+# =============================================================================
+def forward_fill_file(fpath):
+    try:
+        df = pd.read_csv(fpath)
+        if "datetime" not in df.columns or len(df) == 0:
+            return 0
+
+        df["datetime"] = pd.to_datetime(df["datetime"])
+        df = df[(df["datetime"].dt.time >= MARKET_OPEN) & (df["datetime"].dt.time <= MARKET_CLOSE)]
+        df = df.drop_duplicates(subset=["datetime"], keep="first").sort_values("datetime").reset_index(drop=True)
+        if len(df) == 0:
+            return 0
+
+        df["_date"]  = df["datetime"].dt.date
+        trading_days = sorted(df["_date"].unique())
+        new_frames   = []
+        total_added  = 0
+
+        for d in trading_days:
+            day = df[df["_date"] == d].copy()
+            if len(day) >= MIN_BARS_THRESHOLD:
+                new_frames.append(day)
+                continue
+
+            all_mins = [datetime.combine(d, MARKET_OPEN) + timedelta(minutes=i)
+                        for i in range(EXPECTED_BARS_PER_DAY)]
+            day = day.set_index("datetime").reindex(pd.DatetimeIndex(all_mins))
+
+            price_cols = [c for c in day.columns if c.lower() in ("open", "high", "low", "close")]
+            if price_cols:
+                day[price_cols] = day[price_cols].ffill().bfill()
+            vol_cols = [c for c in day.columns if c.lower() in ("volume", "open_interest")]
+            for vc in vol_cols:
+                day[vc] = day[vc].fillna(0)
+            day = day.ffill().bfill()
+            if "_date" in day.columns:
+                day["_date"] = d
+
+            day = day.reset_index().rename(columns={"index": "datetime"})
+            total_added += max(0, len(day) - len(df[df["_date"] == d]))
+            new_frames.append(day)
+
+        if total_added > 0 and new_frames:
+            result = pd.concat(new_frames, ignore_index=True)
+            if "_date" in result.columns:
+                result = result.drop(columns=["_date"])
+            result.sort_values("datetime").reset_index(drop=True).to_csv(fpath, index=False)
+
+        return total_added
+    except Exception:
+        return 0
+
+
+# =============================================================================
+# VALIDATE & REPORT
+# =============================================================================
+def run_post_download_pipeline(expiries, spot_cache):
+    log.info("=" * 70)
+    log.info("Phase 3: Clean + Forward-fill + Validate + Report")
+    log.info("=" * 70)
+
+    report = [f"FETCH REPORT — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", "=" * 80]
+
+    # Spot
+    if os.path.exists(SPOT_FILE):
+        sc = clean_file(SPOT_FILE)
+        sf = forward_fill_file(SPOT_FILE)
+        log.info(f"  Spot: cleaned {sc} rows, filled {sf} rows")
+        report.append(f"SPOT: cleaned={sc}, filled={sf}")
+
+    # Options
+    total_cleaned = total_filled = folders = 0
+    for exp in expiries:
+        folder = os.path.join(DATA_OUTPUT_DIR, exp)
+        if not os.path.isdir(folder):
+            continue
+        for fname in os.listdir(folder):
+            if fname.endswith(".csv"):
+                fp = os.path.join(folder, fname)
+                total_cleaned += clean_file(fp)
+                total_filled  += forward_fill_file(fp)
+        folders += 1
+    log.info(f"  Options: cleaned {total_cleaned:,}, filled {total_filled:,} ({folders} folders)")
+    report.append(f"OPTIONS: cleaned={total_cleaned:,}, filled={total_filled:,}, folders={folders}")
+
+    # CE/PE pairing check
+    unpaired = []
+    for exp in expiries:
+        folder = os.path.join(DATA_OUTPUT_DIR, exp)
+        if not os.path.isdir(folder):
+            continue
+        ce_set, pe_set = set(), set()
+        for fname in os.listdir(folder):
+            parsed = parse_strike_from_filename(fname)
+            if parsed:
+                (ce_set if parsed[1] == "call" else pe_set).add(parsed[0])
+        for s in ce_set - pe_set:
+            unpaired.append(f"{exp}: CE {s} missing PE")
+        for s in pe_set - ce_set:
+            unpaired.append(f"{exp}: PE {s} missing CE")
+    report.append(f"CE/PE UNPAIRED: {len(unpaired)}")
+    for u in unpaired[:20]:
+        report.append(f"  {u}")
+
+    # Entry-day check
+    entry_failures = []
+    sorted_exp = sorted(expiries)
+    for i, exp in enumerate(sorted_exp):
+        if i == 0:
+            continue
+        prev    = sorted_exp[i - 1]
+        prev_dt = datetime.strptime(prev, "%Y-%m-%d").date()
+        if prev_dt not in spot_cache:
+            continue
+        atm    = int(round(spot_cache[prev_dt] / STEP_VALUE) * STEP_VALUE)
+        folder = os.path.join(DATA_OUTPUT_DIR, exp)
+        prefix = expiry_to_prefix(exp)
+        missing = []
+        for right, label in [("call", "CE"), ("put", "PE")]:
+            fp = os.path.join(folder, f"{prefix}_{atm}_{right}.csv")
+            ok = False
+            if file_is_valid(fp):
+                try:
+                    df = pd.read_csv(fp, usecols=["datetime"], parse_dates=["datetime"])
+                    ok = prev_dt in set(df["datetime"].dt.date.unique())
+                except Exception:
+                    pass
+            if not ok:
+                missing.append(label)
+        if missing:
+            entry_failures.append(f"{exp}: entry from {prev} FAILS | ATM={atm} | Missing: {', '.join(missing)}")
+
+    report.append(f"ENTRY-DAY FAILURES: {len(entry_failures)}")
+    for ef in entry_failures:
+        report.append(f"  {ef}")
+
+    verdict = "CLEAN" if not entry_failures else f"{len(entry_failures)} entry failures"
+    report += ["", "=" * 80, f"VERDICT: {verdict}", ""]
+
+    report_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        f"fetch_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt",
+    )
+    with open(report_path, "w", encoding="utf-8") as f:
+        f.write("\\n".join(report))
+    log.info(f"  Report saved: {report_path}")
+
+
+# =============================================================================
+# PROGRESS
+# =============================================================================
+def load_progress():
+    if os.path.exists(PROGRESS_FILE):
+        with open(PROGRESS_FILE) as f:
+            return json.load(f)
+    return {"completed": [], "atm_cache": {}, "calls_today": 0, "run_date": None}
+
+
+def save_progress(prog):
+    os.makedirs(os.path.dirname(PROGRESS_FILE), exist_ok=True)
+    with open(PROGRESS_FILE, "w") as f:
+        json.dump(prog, f, indent=2)
+
+
+# =============================================================================
+# MAIN
+# =============================================================================
+def main():
+    log.info("=" * 70)
+    log.info(f"NIFTY Options Fetcher — STANDALONE")
+    log.info(f"Range: {EXPIRY_START} → {EXPIRY_END}")
+    log.info(f"Output: {DATA_OUTPUT_DIR}")
+    log.info("=" * 70)
+
+    os.makedirs(DATA_OUTPUT_DIR, exist_ok=True)
+
+    from breeze_connect import BreezeConnect
+    log.info("Connecting to Breeze...")
+    breeze = BreezeConnect(api_key=BREEZE_API_KEY)
+    breeze.generate_session(api_secret=BREEZE_API_SECRET, session_token=BREEZE_SESSION_TOKEN)
+    log.info("Connected!")
+
+    # Phase 0: Spot
+    fetch_spot_data(breeze)
+
+    spot_cache = {}
+    if file_is_valid(SPOT_FILE):
+        try:
+            sdf = pd.read_csv(SPOT_FILE, parse_dates=["datetime"])
+            sdf = sdf[(sdf["datetime"].dt.time >= MARKET_OPEN) & (sdf["datetime"].dt.time <= MARKET_CLOSE)]
+            sdf["date"] = sdf["datetime"].dt.date
+            for d, grp in sdf.groupby("date"):
+                spot_cache[d] = float(grp["close"].iloc[-1])
+        except Exception:
+            pass
+
+    # Phase 1: Expiries + ATM
+    log.info("=" * 70)
+    log.info("Phase 1: Generating expiries & ATM strikes...")
+    expiries = get_weekly_expiries()
+    log.info(f"Found {len(expiries)} expiries")
+
+    prog  = load_progress()
+    today = datetime.now().strftime("%Y-%m-%d")
+    if prog.get("run_date") != today:
+        prog["calls_today"] = 0
+        prog["run_date"]    = today
+
+    if prog.get("expiry_start") != EXPIRY_START or prog.get("expiry_end") != EXPIRY_END:
+        log.info("Date range changed — resetting progress")
+        prog = {"completed": [], "atm_cache": {}, "calls_today": prog["calls_today"], "run_date": today}
+    prog["expiry_start"] = EXPIRY_START
+    prog["expiry_end"]   = EXPIRY_END
+
+    remaining  = [e for e in expiries if e not in prog["completed"]]
+    atm_cache  = prog.get("atm_cache", {})
+
+    log.info(f"Expiries: {len(expiries)} total, {len(remaining)} remaining")
+    log.info(f"Calls today: {prog['calls_today']}/{DAILY_API_LIMIT}")
+
+    if not remaining:
+        log.info("All expiries downloaded. Running post-download pipeline...")
+        run_post_download_pipeline(expiries, spot_cache)
+        return
+
+    # Get ATM for each remaining expiry
+    for exp in remaining:
+        if exp in atm_cache:
+            continue
+        opening = get_nifty_opening(breeze, exp)
+        prog["calls_today"] += 1
+        time.sleep(API_DELAY)
+        if not opening:
+            prev = datetime.strptime(exp, "%Y-%m-%d") - timedelta(days=1)
+            while prev.weekday() >= 5 or prev.strftime("%Y-%m-%d") in NSE_HOLIDAYS:
+                prev -= timedelta(days=1)
+            opening = get_nifty_opening(breeze, prev.strftime("%Y-%m-%d"))
+            prog["calls_today"] += 1
+            time.sleep(API_DELAY)
+        atm = round(opening / STEP_VALUE) * STEP_VALUE if opening else 24000
+        atm_cache[exp] = atm
+        log.info(f"  {exp}: ATM={atm}")
+
+    prog["atm_cache"] = atm_cache
+    save_progress(prog)
+
+    # Phase 2: Options download
+    log.info("=" * 70)
+    log.info(f"Phase 2: Fetching options ({MAX_THREADS} threads)...")
+
+    for i, exp in enumerate(remaining):
+        atm     = atm_cache.get(exp, 24000)
+        strikes = get_dynamic_strikes(atm, exp, spot_cache)
+        calls_per = len(strikes) * 2
+
+        if prog["calls_today"] + calls_per > DAILY_API_LIMIT:
+            log.warning(f"Daily limit reached ({prog['calls_today']}). Run again tomorrow.")
+            save_progress(prog)
+            return
+
+        exp_date  = datetime.strptime(exp, "%Y-%m-%d")
+        start_str = (exp_date - timedelta(days=DAYS_BEFORE_EXPIRY)).strftime("%Y-%m-%d")
+        save_dir  = os.path.join(DATA_OUTPUT_DIR, exp)
+        os.makedirs(save_dir, exist_ok=True)
+
+        log.info(f"[{i+1}/{len(remaining)}] {exp} | ATM={atm} | "
+                 f"{min(strikes)}-{max(strikes)} ({len(strikes)} strikes) | from {start_str}")
+
+        tasks = [(s, r) for s in strikes for r in ["call", "put"]]
+        ok = fail = skip = no_data = retry_ok = 0
+
+        with ThreadPoolExecutor(max_workers=MAX_THREADS) as executor:
+            futures = {executor.submit(fetch_single_strike, breeze, exp, start_str, s, r, save_dir): (s, r)
+                       for s, r in tasks}
+            time.sleep(API_DELAY)
+            for f in as_completed(futures):
+                _, _, status, _ = f.result()
+                if status == "ok":           ok       += 1
+                elif status == "ok_retry":   retry_ok += 1
+                elif status == "skipped":    skip     += 1
+                elif status == "no_data":    no_data  += 1
+                else:                        fail     += 1
+
+        prog["calls_today"] += (calls_per - skip) + retry_ok
+        prog["completed"].append(exp)
+        save_progress(prog)
+        log.info(f"  Done: ok={ok} retry={retry_ok} no_data={no_data} skip={skip} fail={fail} | "
+                 f"Today: {prog['calls_today']}/{DAILY_API_LIMIT}")
+
+    log.info("")
+    log.info("All expiries downloaded. Running post-download pipeline...")
+    run_post_download_pipeline(expiries, spot_cache)
+
+    log.info("=" * 70)
+    log.info(f"ALL DONE! {len(prog['completed'])}/{len(expiries)} expiries complete.")
+    log.info(f"Data saved to: {os.path.abspath(DATA_OUTPUT_DIR)}")
+    log.info("=" * 70)
+
+
+if __name__ == "__main__":
+    main()
+`;
+
+const PROMPT_HEADER = `═══════════════════════════════════════════════════════════════════════════════
+MASTER PROMPT — ICICI Breeze NIFTY Options Data Fetcher
+Paste this entire prompt into a new Claude conversation to write the script.
+═══════════════════════════════════════════════════════════════════════════════
+
+Write the following Python script EXACTLY as specified — do not change any logic,
+structure, or defaults. Copy the source code below verbatim to the output file.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT FILE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  File name    : ICICI_DATA_FETCHER.py
+  Save location: C:\\E_L_M\\ICICI_DATA_FETCHER.py
+  Create the folder if it does not exist.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SKIP LOGIC (check before writing)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  If C:\\E_L_M\\ICICI_DATA_FETCHER.py already exists → skip writing.
+  If it does NOT exist → write the full source code below to that location.
+  In BOTH cases, always display the CONFIG UPDATE TABLE at the end.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CLAUDE RESPONSE FORMAT (print this in your chat response)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SCENARIO A — File does not exist (writing now):
+
+  ICICI Breeze Data Fetcher
+  ────────────────────────────────
+  [1] Skip check    → C:\\E_L_M\\ICICI_DATA_FETCHER.py not found — writing now
+  [2] Writing file  → C:\\E_L_M\\ICICI_DATA_FETCHER.py ✓
+
+  ⚠️  UPDATE THESE CONFIG PARAMETERS BEFORE RUNNING:
+  ┌─────────────────────────┬────────────────────────────────────────────┬──────────────────────────────────┐
+  │ Parameter               │ What it is                                 │ Current Default                  │
+  ├─────────────────────────┼────────────────────────────────────────────┼──────────────────────────────────┤
+  │ BREEZE_API_KEY          │ ICICI Breeze API key                       │ "t11j68972Y503Bp878P8BD9&9860..." │
+  │ BREEZE_API_SECRET       │ ICICI Breeze secret                        │ "7b3Tc3=418B75)2t68b2$3TVi..."   │
+  │ BREEZE_SESSION_TOKEN    │ Daily token (refresh from ICICI website)   │ "56911593"                       │
+  │ EXPIRY_START            │ First expiry date to download              │ "2025-08-01"                     │
+  │ EXPIRY_END              │ Last expiry date to download               │ "2025-08-10"                     │
+  │ STRIKES_EACH_SIDE       │ Strikes each side of ATM (50-pt step)     │ 20  (= ATM ± 1000 pts)           │
+  │ DAYS_BEFORE_EXPIRY      │ Calendar days before expiry to start pull  │ 45                               │
+  │ MAX_THREADS             │ Parallel threads (keep ≤ 3 for Breeze)    │ 3                                │
+  └─────────────────────────┴────────────────────────────────────────────┴──────────────────────────────────┘
+
+  ⚠️  BREEZE_SESSION_TOKEN expires every day — get a fresh one from the
+      ICICI Breeze website each morning before running.
+
+  Edit the parameters above in ICICI_DATA_FETCHER.py, then run:
+    python ICICI_DATA_FETCHER.py
+
+SCENARIO B — File already exists (code available, skipping write):
+
+  ICICI Breeze Data Fetcher
+  ────────────────────────────────
+  [1] Skip check    → C:\\E_L_M\\ICICI_DATA_FETCHER.py already available ✓
+  [2] Writing file  → skipped (code is already present)
+
+  ⚠️  DEFAULT PARAMETERS IN THE FILE — edit before running:
+  ┌─────────────────────────┬────────────────────────────────────────────┬──────────────────────────────────┐
+  │ Parameter               │ What it is                                 │ Current Default                  │
+  ├─────────────────────────┼────────────────────────────────────────────┼──────────────────────────────────┤
+  │ BREEZE_API_KEY          │ ICICI Breeze API key                       │ "t11j68972Y503Bp878P8BD9&9860..." │
+  │ BREEZE_API_SECRET       │ ICICI Breeze secret                        │ "7b3Tc3=418B75)2t68b2$3TVi..."   │
+  │ BREEZE_SESSION_TOKEN    │ Daily token (refresh from ICICI website)   │ "56911593" ← UPDATE DAILY        │
+  │ EXPIRY_START            │ First expiry date to download              │ "2025-08-01"                     │
+  │ EXPIRY_END              │ Last expiry date to download               │ "2025-08-10"                     │
+  │ STRIKES_EACH_SIDE       │ Strikes each side of ATM (50-pt step)     │ 20  (= ATM ± 1000 pts)           │
+  │ DAYS_BEFORE_EXPIRY      │ Calendar days before expiry to start pull  │ 45                               │
+  │ MAX_THREADS             │ Parallel threads (keep ≤ 3 for Breeze)    │ 3                                │
+  └─────────────────────────┴────────────────────────────────────────────┴──────────────────────────────────┘
+
+  ⚠️  BREEZE_SESSION_TOKEN expires every day — get a fresh one from the
+      ICICI Breeze website each morning before running.
+
+  Edit the parameters above in ICICI_DATA_FETCHER.py, then run:
+    python ICICI_DATA_FETCHER.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INSTALL REQUIRED LIBRARIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  pip install breeze-connect pandas
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FULL SOURCE CODE — copy verbatim to C:\\E_L_M\\ICICI_DATA_FETCHER.py
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+`;
+
+const PROMPT_FOOTER = `
+═══════════════════════════════════════════════════════════════════════════════
+END OF PROMPT
+═══════════════════════════════════════════════════════════════════════════════`;
+
+const FULL_PROMPT = PROMPT_HEADER + PY_SOURCE + PROMPT_FOOTER;
+
+// Set visible code display
+document.getElementById('py-display').textContent = PY_SOURCE;
+
+// Set textarea for copy
+document.getElementById('raw-text').value = FULL_PROMPT;
+
+function copyPrompt() {
+  var ta = document.getElementById('raw-text');
+  ta.select();
+  document.execCommand('copy');
+  var btn = document.querySelector('.copy-btn');
+  btn.textContent = '✓ Copied!';
+  btn.style.background = '#4ADE80';
+  setTimeout(function() {
+    btn.textContent = '⌘ Copy Full Prompt';
+    btn.style.background = '#F5A623';
+  }, 2000);
+}
+</script>
+</body>
+</html>
